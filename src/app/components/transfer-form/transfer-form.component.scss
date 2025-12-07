@@ -1,0 +1,112 @@
+.transfer-card {
+  max-width: 800px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+
+  mat-card-content {
+    padding: 2rem;
+  }
+}
+
+.transfer-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.transfer-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex: 1;
+
+  .transfer-icon {
+    font-size: 4rem;
+    width: 4rem;
+    height: 4rem;
+    color: white;
+    opacity: 0.9;
+  }
+
+  .transfer-text {
+    h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: white;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1rem;
+      opacity: 0.9;
+      color: white;
+    }
+  }
+}
+
+.transfer-button {
+  min-width: 180px;
+  height: 48px;
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: white !important;
+  color: #667eea !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  &:hover:not([disabled]) {
+    background-color: #f5f5f5 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+
+  mat-icon {
+    margin-right: 8px;
+  }
+}
+
+.inline-spinner {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: middle;
+
+  ::ng-deep circle {
+    stroke: #667eea;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .transfer-action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .transfer-info {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    .transfer-icon {
+      font-size: 3rem;
+      width: 3rem;
+      height: 3rem;
+    }
+
+    .transfer-text h3 {
+      font-size: 1.5rem;
+    }
+  }
+
+  .transfer-button {
+    width: 100%;
+  }
+}
+

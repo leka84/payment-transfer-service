@@ -1,0 +1,105 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: white !important;
+  color: rgb(37, 1, 125) !important;
+  border-bottom: 3px solid rgb(37, 1, 125);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 1rem;
+
+  .toolbar-logo {
+    height: 45px;
+    width: auto;
+    margin-right: 1rem;
+    object-fit: contain;
+  }
+
+  .toolbar-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: rgb(37, 1, 125);
+  }
+
+  .toolbar-spacer {
+    flex: 1 1 auto;
+  }
+
+  .toolbar-subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    color: rgb(37, 1, 125);
+  }
+}
+
+// Router outlet container
+router-outlet {
+  display: none; // Router outlet is a placeholder, not a visual element
+}
+
+.app-footer {
+  background-color: #f5f5f5;
+  border-top: 1px solid #e0e0e0;
+  padding: 2rem 1rem;
+  color: #757575;
+  margin-top: 4rem;
+
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .footer-text {
+    text-align: center;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  .footer-note {
+    font-size: 0.8rem;
+    color: #9e9e9e;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .app-toolbar {
+    padding: 0.5rem;
+
+    .toolbar-logo {
+      height: 35px;
+      margin-right: 0.5rem;
+    }
+
+    .toolbar-title {
+      font-size: 1rem;
+    }
+
+    .toolbar-subtitle {
+      display: none;
+    }
+  }
+
+  .app-footer {
+    padding: 1.5rem 0.5rem;
+
+    .footer-logo {
+      height: 30px;
+    }
+  }
+}
+

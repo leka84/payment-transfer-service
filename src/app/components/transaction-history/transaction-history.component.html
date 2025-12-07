@@ -1,0 +1,96 @@
+<mat-card class="history-card">
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon class="title-icon">history</mat-icon>
+      Transaction History
+    </mat-card-title>
+    <mat-card-subtitle>
+      View all your recent transactions
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    @if (hasTransactions()) {
+      <div class="table-container">
+        <table mat-table [dataSource]="enrichedTransactions()" class="transactions-table">
+
+          <!-- Timestamp Column -->
+          <ng-container matColumnDef="timestamp">
+            <th mat-header-cell *matHeaderCellDef>Date & Time</th>
+            <td mat-cell *matCellDef="let transaction">
+              {{ transaction.timestamp | date: 'short' }}
+            </td>
+          </ng-container>
+
+          <!-- Transaction ID Column -->
+          <ng-container matColumnDef="transactionId">
+            <th mat-header-cell *matHeaderCellDef>Transaction ID</th>
+            <td mat-cell *matCellDef="let transaction" class="transaction-id">
+              {{ transaction.id }}
+            </td>
+          </ng-container>
+
+          <!-- Source Account Column -->
+          <ng-container matColumnDef="source">
+            <th mat-header-cell *matHeaderCellDef>From</th>
+            <td mat-cell *matCellDef="let transaction">
+              <div class="account-info">
+                <span class="account-holder">
+                  {{ transaction.sourceAccountHolder }}
+                </span>
+                <span class="account-number">
+                  {{ transaction.sourceAccountNumber }}
+                </span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Destination Account Column -->
+          <ng-container matColumnDef="destination">
+            <th mat-header-cell *matHeaderCellDef>To</th>
+            <td mat-cell *matCellDef="let transaction">
+              <div class="account-info">
+                <span class="account-holder">
+                  {{ transaction.destinationAccountHolder }}
+                </span>
+                <span class="account-number">
+                  {{ transaction.destinationAccountNumber }}
+                </span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Amount Column -->
+          <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef>Amount</th>
+            <td mat-cell *matCellDef="let transaction" class="amount-cell">
+              <span class="amount">
+                {{ transaction.amount | currency: transaction.currency:'symbol':'1.0-0' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let transaction">
+              <mat-chip [color]="getStatusColor(transaction.status)" highlighted>
+                {{ transaction.status | titlecase }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <mat-icon class="empty-icon">receipt_long</mat-icon>
+        <h3>No Transactions Yet</h3>
+        <p>Your transaction history will appear here once you make your first transfer.</p>
+      </div>
+    }
+  </mat-card-content>
+</mat-card>
+

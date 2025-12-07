@@ -1,0 +1,31 @@
+<mat-card class="transfer-card">
+  <mat-card-content>
+    <div class="transfer-action">
+      <div class="transfer-info">
+        <mat-icon class="transfer-icon">swap_horiz</mat-icon>
+        <div class="transfer-text">
+          <h3>Make a Transfer</h3>
+          <p>Transfer funds between your accounts quickly and securely</p>
+        </div>
+      </div>
+
+      <button
+        mat-raised-button
+        color="primary"
+        class="transfer-button"
+        (click)="openTransferDialog()"
+        [disabled]="isProcessing()">
+        @if (isProcessing()) {
+          <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+          <span>Processing...</span>
+        } @else {
+          <ng-container>
+            <mat-icon>add_circle_outline</mat-icon>
+            <span>New Transfer</span>
+          </ng-container>
+        }
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
+
