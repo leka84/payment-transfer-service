@@ -1,4 +1,4 @@
-# Payment Transfer Service
+# Transfer Service
 
 Angular banking application for transferring funds between accounts.
 

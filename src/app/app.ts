@@ -14,5 +14,5 @@ import { MatToolbarModule } from '@angular/material/toolbar';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = 'Payment Transfer Service';
+  protected readonly title = 'Transfer Service';
 }
